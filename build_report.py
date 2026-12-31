@@ -103,7 +103,7 @@ def build_html() -> str:
         for d in delivery
     )
     pay_rows = "".join(
-        f'<tr><td>{p["payment_methods"]}</td><td class="num">{p["orders"]:,}</td>'
+        f'<tr><td>{p["payment_label"]}</td><td class="num">{p["orders"]:,}</td>'
         f'<td class="num">{brl(p["paid_total"])}</td><td class="num">{brl(p["avg_paid"])}</td>'
         f'<td class="num">{p["avg_installments"]:.2f}</td><td class="num">{pct(p["pct_instalments"])}</td></tr>'
         for p in payments
@@ -153,7 +153,7 @@ in the data.</li>
 review is {k["avg_review"]:.2f} out of 5. Orders delivered in three days or less average
 {fastest["avg_review"]:.2f}; the {one_star_band["bucket"]} band averages {one_star_band["avg_review"]:.2f}
 and has {pct(one_star_band["pct_one_or_two_star"], 0)} one- and two-star reviews.</li>
-<li>{card["payment_methods"].replace("_", " ").title()} carries {pct(card["paid_total"] / sum(p["paid_total"] for p in payments) * 100)}
+<li>{card["payment_label"]} carries {pct(card["paid_total"] / sum(p["paid_total"] for p in payments) * 100)}
 of the value paid, at an average of {brl(card["avg_paid"])} per order.</li>
 <li>The three largest states produce {pct(s["top3_state_share_pct"])} of revenue, and the states outside
 them pay a larger freight share and wait longer.</li>
@@ -192,7 +192,9 @@ cancel rate.
 {fw["months"]} full months from {fw["first_month"]} to {fw["last_month"]}.</p>
 
 <h2>3. Revenue over time</h2>
-{figure("chart_01_monthly_revenue.png", 1, "Monthly revenue, September 2016 to August 2018.")}
+{figure("chart_01_monthly_revenue.png", 1,
+        f"Monthly revenue, {s['coverage']['first_month_label']} to {s['coverage']['last_month_label']}. "
+        f"Months with fewer than {s['coverage']['min_orders_per_month']} orders are not plotted.")}
 <p>Monthly revenue rose from {brl(fw["first_revenue"])} in {fw["first_month"]} to
 {brl(fw["last_revenue"])} in {fw["last_month"]}, an annualised {pct(fw["annualised_growth_pct"], 0)}.
 That rate describes a company scaling up, not a market growing, and it should not be projected forward:
@@ -250,9 +252,9 @@ weekly.</p>
 <thead><tr><th>Methods on the order</th><th class="num">Orders</th><th class="num">Value</th><th class="num">Average</th><th class="num">Instalments</th><th class="num">Above one</th></tr></thead>
 <tbody>{pay_rows}</tbody>
 </table>
-<p>{card["payment_methods"].replace("_", " ")} is the default method, at an average of
+<p>{card["payment_label"]} is the default method, at an average of
 {brl(card["avg_paid"])} and {card["avg_installments"]:.1f} instalments, with
-{pct(card["pct_instalments"])} of those orders split across more than one payment.
+{pct(card["pct_instalments"])} of those orders spread over more than one instalment.
 {f'Boleto, the Brazilian bank slip, carries {brl(boleto["paid_total"])} at an average of {brl(boleto["avg_paid"])}.' if boleto else ''}
 Instalment plans are the norm rather than the exception, which matters for cash flow: the revenue is
 recognised when the order ships, and the money arrives later.</p>
@@ -289,8 +291,9 @@ here is a market forecast.</li>
 <li>Revenue is item price plus freight. Taxes, refunds, chargebacks and marketplace commission are not in
 the file, so net revenue is lower than every figure here.</li>
 <li>Category is the leading item's category. A basket with a sofa and a lamp counts once, under the sofa.</li>
-<li>Reviews are attached to orders, and {s["kpis"]["share_one_or_two_star_pct"]}% of orders carry one or
-two stars; reviews are not weighted by order value.</li>
+<li>{pct(k["share_one_or_two_star_pct"])} of the {k["reviewed_orders"]:,} reviewed orders carry one or two
+stars. Reviews are not weighted by order value, and an order with no review is left out of the average
+rather than counted as a middling score.</li>
 <li>Customer identity is <code>customer_unique_id</code>. Two accounts belonging to the same person are
 two customers here, so the repeat rate is a floor rather than a ceiling.</li>
 <li>Delivery time is measured from the purchase to the delivery date the file records, which is not
