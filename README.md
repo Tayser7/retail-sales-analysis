@@ -15,7 +15,7 @@ tables that happen to exist in the file.
 | --- | --- | --- |
 | How did revenue move month by month? | `sql/01_revenue_by_month.sql` | R$ 15.7M over the period, peaking at R$ 1.17M in November 2017 |
 | Which categories carry the revenue? | `sql/02_top_categories.sql` | Health & beauty leads at 9.1%; the top ten are 62.3% |
-| Do customers come back? | `sql/03_repeat_customers.sql` | 3.0% of 94,990 customers placed a second order |
+| Do customers come back? | `sql/03_repeat_customers.sql` | 3.0% of 94,983 customers placed a second order |
 | Does delivery speed move the review score? | `sql/04_delivery_and_reviews.sql` | 4.48 average for 0-3 day deliveries, 3.11 for 22+ days |
 | How do customers pay? | `sql/05_payments.sql` | Credit card is 77.6% of the value paid, at R$ 166 an order |
 | Where are the customers? | `sql/06_regions.sql` | SP, RJ and MG are 62.5% of revenue across 27 states |
