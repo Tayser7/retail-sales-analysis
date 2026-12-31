@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Olist retail sales: what the orders say</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+body { font-family: "Source Serif 4", "Charter", "DejaVu Serif", Georgia, serif;
+       font-size: 10.5pt; line-height: 1.5; color: #1f2a37; }
+h1 { font-size: 23pt; line-height: 1.2; margin: 0 0 6px 0; }
+h2 { font-size: 14pt; margin: 26px 0 8px 0; border-bottom: 2px solid #B8860B; padding-bottom: 4px; }
+h3 { font-size: 11.5pt; margin: 16px 0 6px 0; }
+p { margin: 0 0 10px 0; }
+.kicker { letter-spacing: 2px; text-transform: uppercase; font-size: 8.5pt; color: #B8860B; font-weight: bold; }
+.sub { color: #4b5563; font-size: 11pt; }
+.rule { height: 3px; background: #B8860B; width: 90px; margin: 12px 0 14px 0; }
+dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; font-size: 9.5pt; margin-top: 18px; }
+dt { color: #6b7280; }
+dd { margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 12px 0; font-size: 9.5pt; }
+th { text-align: left; background: #f3f0e6; padding: 6px 8px; border-bottom: 1px solid #d8d2c0; }
+td { padding: 5px 8px; border-bottom: 1px solid #eee; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { page-break-inside: avoid; }
+figure { margin: 12px 0 14px 0; page-break-inside: avoid; }
+figure img { width: 100%; }
+figcaption { font-size: 8.5pt; color: #6b7280; margin-top: 4px; }
+.kpi { display: flex; gap: 10px; margin: 14px 0 4px 0; }
+.kpi div { flex: 1; border-top: 3px solid #B8860B; padding-top: 6px; }
+.kpi b { display: block; font-size: 16pt; }
+.kpi span { font-size: 8.5pt; color: #6b7280; }
+ul { margin: 6px 0 10px 18px; padding: 0; }
+li { margin-bottom: 5px; }
+.note { background: #f7f5ee; border-left: 3px solid #B8860B; padding: 9px 12px; font-size: 9.5pt; margin: 12px 0; }
+.meta { font-size: 8.5pt; color: #6b7280; }
+.pagebreak { page-break-after: always; }
+.src { font-size: 9pt; }
+.url { color: #1f4e79; display: block; font-family: monospace; font-size: 8.5pt; }
+</style></head>
+<body>
+
+<section class="cover">
+  <div class="kicker">Data analysis</div>
+  <h1>Olist retail sales<br>Where the revenue comes from, and where it leaks</h1>
+  <div class="rule"></div>
+  <p class="sub">A SQL and Python analysis of 99,441 orders from a Brazilian marketplace,
+  with the delivery, payment and repeat-purchase questions a trading team asks first.</p>
+  <dl>
+    <dt>Dataset</dt><dd>Olist Brazilian e-commerce public dataset</dd>
+    <dt>Coverage</dt><dd>October 2016 to August 2018</dd>
+    <dt>Orders</dt><dd>99,441 placed, 98,207 counted in the revenue figures</dd>
+    <dt>Revenue</dt><dd>R$ 15,740,217 of goods and freight</dd>
+    <dt>Source</dt><dd>https://github.com/olist/work-at-olist-data</dd>
+  </dl>
+</section>
+
+<div class="pagebreak"></div>
+
+<h2>1. The short version</h2>
+<ul>
+<li>Revenue over the twenty full months of trading grew from R$ 136,943 in
+2017-01 to R$ 997,040 in 2018-08, 628% in total.
+The peak month was 2017-11 at R$ 1,173,387.</li>
+<li>Health & beauty is the largest category at 9.1% of revenue.
+The ten largest categories together are 62.3%, so demand is spread rather than
+dependent on one product line.</li>
+<li>Only 3.0% of customers bought more than once. This is a
+94,990-customer base that mostly buys a single order, which is the biggest commercial finding
+in the data.</li>
+<li>91.9% of delivered orders arrived on or before the promised date, and the average
+review is 4.09 out of 5. Orders delivered in three days or less average
+4.48; the 22+ days band averages 3.11
+and has 38% one- and two-star reviews.</li>
+<li>Credit Card carries 77.6%
+of the value paid, at an average of R$ 166 per order.</li>
+<li>The three largest states produce 62.5% of revenue, and the states outside
+them pay a larger freight share and wait longer.</li>
+</ul>
+
+<div class="kpi">
+  <div><b>R$ 15.74M</b><span>revenue, goods and freight</span></div>
+  <div><b>R$ 160</b><span>average order value</span></div>
+  <div><b>3.0%</b><span>customers with a second order</span></div>
+  <div><b>91.9%</b><span>delivered on or before the promise</span></div>
+</div>
+
+<h2>2. Data and method</h2>
+<p>The dataset is Olist's public release of orders from its Brazilian marketplace, published in
+Olist's own GitHub repository. It covers 2016-10 to
+2018-08 and arrives as eight linked tables: orders, order items, payments,
+reviews, customers, products, sellers and a category translation table.</p>
+<p>Each table is loaded unchanged into SQLite by <code>load_db.py</code>, and one view,
+<code>v_orders</code>, joins them to a single row per order. The view carries the order total (item price
+plus freight), the customer's state, the leading category, the review score, and the delivery and promised
+dates in days. The six questions in <code>sql/</code> read from that view, so a figure in this report can
+be re-derived by running one file.</p>
+<div class="note">
+<b>Three choices worth stating.</b>
+Revenue is item price plus freight, not the payment table's total, because a split payment writes one row
+per method and the payment table also carries vouchers that offset part of an order. A mixed basket is
+labelled with its most expensive item's category, so category revenue adds up to the total instead of
+counting a basket once per line. Canceled and unavailable orders are excluded from revenue but kept in the
+cancel rate.
+</div>
+<p>Two limits of the window matter for every growth figure. The file carries a
+2-order month at its start and a
+1-order month at its end, so months with fewer than
+100 orders are left out of the monthly series, which runs from
+October 2016 to August 2018. Growth is measured over the
+20 full months from 2017-01 to 2018-08.</p>
+
+<h2>3. Revenue over time</h2>
+<figure><img src="../charts/chart_01_monthly_revenue.png" alt="chart_01_monthly_revenue.png"><figcaption>Figure 1: Monthly revenue, September 2016 to August 2018.</figcaption></figure>
+<p>Monthly revenue rose from R$ 136,943 in 2017-01 to
+R$ 997,040 in 2018-08, an annualised 250%.
+That rate describes a company scaling up, not a market growing, and it should not be projected forward:
+the last month of the file is -15% below the
+2017-11 peak.</p>
+<table>
+<thead><tr><th>Month</th><th class="num">Orders</th><th class="num">Revenue</th><th class="num">Average order</th></tr></thead>
+<tbody><tr><td>2017-09</td><td class="num">4,227</td><td class="num">R$ 717,103</td><td class="num">R$ 170</td></tr><tr><td>2017-10</td><td class="num">4,547</td><td class="num">R$ 764,861</td><td class="num">R$ 168</td></tr><tr><td>2017-11</td><td class="num">7,423</td><td class="num">R$ 1,173,387</td><td class="num">R$ 158</td></tr><tr><td>2017-12</td><td class="num">5,620</td><td class="num">R$ 862,300</td><td class="num">R$ 153</td></tr><tr><td>2018-01</td><td class="num">7,187</td><td class="num">R$ 1,102,475</td><td class="num">R$ 153</td></tr><tr><td>2018-02</td><td class="num">6,625</td><td class="num">R$ 980,155</td><td class="num">R$ 148</td></tr><tr><td>2018-03</td><td class="num">7,168</td><td class="num">R$ 1,152,785</td><td class="num">R$ 161</td></tr><tr><td>2018-04</td><td class="num">6,919</td><td class="num">R$ 1,156,635</td><td class="num">R$ 167</td></tr><tr><td>2018-05</td><td class="num">6,833</td><td class="num">R$ 1,146,158</td><td class="num">R$ 168</td></tr><tr><td>2018-06</td><td class="num">6,145</td><td class="num">R$ 1,020,606</td><td class="num">R$ 166</td></tr><tr><td>2018-07</td><td class="num">6,233</td><td class="num">R$ 1,039,817</td><td class="num">R$ 167</td></tr><tr><td>2018-08</td><td class="num">6,421</td><td class="num">R$ 997,040</td><td class="num">R$ 155</td></tr></tbody>
+</table>
+<p class="meta">The last twelve months of the series. November 2017 is the peak, which fits a Black Friday
+effect rather than a change in the business.</p>
+
+<h2>4. Categories</h2>
+<figure><img src="../charts/chart_02_top_categories.png" alt="chart_02_top_categories.png"><figcaption>Figure 2: Revenue by product category, top 12.</figcaption></figure>
+<p>Health & beauty leads at R$ 1,438,658 and
+9.1% of revenue, with an average order of R$ 164.
+The ten largest of the 74 categories together reach
+62.3%, so no single product line carries the business.</p>
+<table>
+<thead><tr><th>Category</th><th class="num">Orders</th><th class="num">Revenue</th><th class="num">Average order</th><th class="num">Review</th><th class="num">Share</th></tr></thead>
+<tbody><tr><td>Health & beauty</td><td class="num">8,766</td><td class="num">R$ 1,438,658</td><td class="num">R$ 164</td><td class="num">4.19</td><td class="num">9.1%</td></tr><tr><td>Watches & gifts</td><td class="num">5,587</td><td class="num">R$ 1,299,606</td><td class="num">R$ 233</td><td class="num">4.08</td><td class="num">8.3%</td></tr><tr><td>Bed, bath & table</td><td class="num">9,310</td><td class="num">R$ 1,241,607</td><td class="num">R$ 133</td><td class="num">3.98</td><td class="num">7.9%</td></tr><tr><td>Sports & leisure</td><td class="num">7,636</td><td class="num">R$ 1,148,347</td><td class="num">R$ 150</td><td class="num">4.19</td><td class="num">7.3%</td></tr><tr><td>Computers & accessories</td><td class="num">6,635</td><td class="num">R$ 1,050,758</td><td class="num">R$ 158</td><td class="num">4.04</td><td class="num">6.7%</td></tr><tr><td>Furniture & decor</td><td class="num">6,306</td><td class="num">R$ 897,127</td><td class="num">R$ 142</td><td class="num">4.04</td><td class="num">5.7%</td></tr><tr><td>Housewares</td><td class="num">5,784</td><td class="num">R$ 772,454</td><td class="num">R$ 134</td><td class="num">4.17</td><td class="num">4.9%</td></tr><tr><td>Cool stuff</td><td class="num">3,587</td><td class="num">R$ 704,456</td><td class="num">R$ 196</td><td class="num">4.19</td><td class="num">4.5%</td></tr><tr><td>Auto</td><td class="num">3,855</td><td class="num">R$ 679,068</td><td class="num">R$ 176</td><td class="num">4.11</td><td class="num">4.3%</td></tr><tr><td>Garden tools</td><td class="num">3,456</td><td class="num">R$ 576,032</td><td class="num">R$ 167</td><td class="num">4.16</td><td class="num">3.7%</td></tr></tbody>
+</table>
+<p class="meta">Category is the leading item's category, translated to English from the Portuguese
+product names.</p>
+
+<h2>5. Customers and repeat purchase</h2>
+<figure><img src="../charts/chart_03_repeat_customers.png" alt="chart_03_repeat_customers.png"><figcaption>Figure 3: Number of orders placed by the same customer.</figcaption></figure>
+<p>3.0% of the 94,990 customers placed a second order, and
+97.0% placed exactly one. The average customer is a one-off buyer, which is
+normal for a marketplace that sells durables and home goods, and it caps how much revenue can come from
+retention.</p>
+<p>The practical reading is that growth in this dataset came from acquiring new customers, not from
+selling more to existing ones. Any retention programme has to be judged on a longer window than the two
+years in the file, because a second purchase of a sofa is not a monthly event.</p>
+
+<h2>6. Delivery and satisfaction</h2>
+<figure><img src="../charts/chart_04_delivery_vs_reviews.png" alt="chart_04_delivery_vs_reviews.png"><figcaption>Figure 4: Average review score by delivery time.</figcaption></figure>
+<p>91.9% of delivered orders arrived on or before the promised date, and the average
+delivery took 12.6 days. Late orders took 31.5 days on
+average.</p>
+<table>
+<thead><tr><th>Delivery time</th><th class="num">Orders</th><th class="num">Average days</th><th class="num">Average review</th><th class="num">1-2 star</th><th class="num">Late</th></tr></thead>
+<tbody><tr><td>0-3 days</td><td class="num">4,972</td><td class="num">2.2</td><td class="num">4.48</td><td class="num">6.6%</td><td class="num">0.4%</td></tr><tr><td>4-7 days</td><td class="num">21,487</td><td class="num">5.3</td><td class="num">4.40</td><td class="num">7.6%</td><td class="num">1.0%</td></tr><tr><td>8-14 days</td><td class="num">39,751</td><td class="num">10.2</td><td class="num">4.31</td><td class="num">8.9%</td><td class="num">1.3%</td></tr><tr><td>15-21 days</td><td class="num">17,411</td><td class="num">17.0</td><td class="num">4.14</td><td class="num">11.7%</td><td class="num">4.9%</td></tr><tr><td>22+ days</td><td class="num">12,203</td><td class="num">30.8</td><td class="num">3.11</td><td class="num">38.4%</td><td class="num">49.7%</td></tr></tbody>
+</table>
+<p>The relationship is monotone: 0-3 days averages 4.48 and
+22+ days averages 3.11. The
+22+ days band is where the damage shows, with
+38% of its reviews at one or two stars. Delivery time is the
+operational number with the clearest line to the customer's verdict, and it is the one worth reporting
+weekly.</p>
+
+<h2>7. Payments</h2>
+<figure><img src="../charts/chart_05_payments.png" alt="chart_05_payments.png"><figcaption>Figure 5: Value paid by payment method.</figcaption></figure>
+<table>
+<thead><tr><th>Methods on the order</th><th class="num">Orders</th><th class="num">Value</th><th class="num">Average</th><th class="num">Instalments</th><th class="num">Above one</th></tr></thead>
+<tbody><tr><td>credit_card</td><td class="num">73,407</td><td class="num">R$ 12,209,214</td><td class="num">R$ 166</td><td class="num">3.55</td><td class="num">67.9%</td></tr><tr><td>boleto</td><td class="num">19,539</td><td class="num">R$ 2,826,802</td><td class="num">R$ 145</td><td class="num">1.00</td><td class="num">0.0%</td></tr><tr><td>credit_card,voucher</td><td class="num">2,210</td><td class="num">R$ 329,072</td><td class="num">R$ 149</td><td class="num">2.18</td><td class="num">32.1%</td></tr><tr><td>debit_card</td><td class="num">1,514</td><td class="num">R$ 212,368</td><td class="num">R$ 140</td><td class="num">1.00</td><td class="num">0.0%</td></tr><tr><td>voucher</td><td class="num">1,535</td><td class="num">R$ 161,529</td><td class="num">R$ 105</td><td class="num">1.00</td><td class="num">0.0%</td></tr><tr><td>debit_card,credit_card</td><td class="num">1</td><td class="num">R$ 153</td><td class="num">R$ 153</td><td class="num">3.00</td><td class="num">100.0%</td></tr></tbody>
+</table>
+<p>credit card is the default method, at an average of
+R$ 166 and 3.5 instalments, with
+67.9% of those orders split across more than one payment.
+Boleto, the Brazilian bank slip, carries R$ 2,826,802 at an average of R$ 145.
+Instalment plans are the norm rather than the exception, which matters for cash flow: the revenue is
+recognised when the order ships, and the money arrives later.</p>
+
+<h2>8. Where the customers are</h2>
+<figure><img src="../charts/chart_06_states.png" alt="chart_06_states.png"><figcaption>Figure 6: Revenue and average delivery time by customer state, top 10.</figcaption></figure>
+<table>
+<thead><tr><th>State</th><th class="num">Orders</th><th class="num">Revenue</th><th class="num">Freight share</th><th class="num">Delivery days</th><th class="num">Review</th></tr></thead>
+<tbody><tr><td>SP</td><td class="num">41,127</td><td class="num">R$ 5,880,143</td><td class="num">13.9%</td><td class="num">8.8</td><td class="num">4.21</td></tr><tr><td>RJ</td><td class="num">12,698</td><td class="num">R$ 2,115,902</td><td class="num">16.8%</td><td class="num">15.3</td><td class="num">3.90</td></tr><tr><td>MG</td><td class="num">11,496</td><td class="num">R$ 1,843,540</td><td class="num">17.2%</td><td class="num">12.0</td><td class="num">4.16</td></tr><tr><td>RS</td><td class="num">5,417</td><td class="num">R$ 877,553</td><td class="num">18.2%</td><td class="num">15.3</td><td class="num">4.16</td></tr><tr><td>PR</td><td class="num">4,983</td><td class="num">R$ 794,339</td><td class="num">17.4%</td><td class="num">12.0</td><td class="num">4.21</td></tr><tr><td>SC</td><td class="num">3,600</td><td class="num">R$ 608,031</td><td class="num">17.2%</td><td class="num">15.0</td><td class="num">4.10</td></tr><tr><td>BA</td><td class="num">3,344</td><td class="num">R$ 606,909</td><td class="num">19.7%</td><td class="num">19.3</td><td class="num">3.88</td></tr><tr><td>DF</td><td class="num">2,121</td><td class="num">R$ 351,633</td><td class="num">16.9%</td><td class="num">13.0</td><td class="num">4.09</td></tr><tr><td>GO</td><td class="num">1,998</td><td class="num">R$ 340,995</td><td class="num">18.5%</td><td class="num">15.6</td><td class="num">4.07</td></tr><tr><td>ES</td><td class="num">2,018</td><td class="num">R$ 323,125</td><td class="num">18.1%</td><td class="num">15.8</td><td class="num">4.05</td></tr></tbody>
+</table>
+<p>The three largest states account for 62.5% of revenue across
+27 states. Freight as a share of goods value and delivery time both rise as you move away
+from the south-east, which is the same story told twice: distance costs money and costs satisfaction.</p>
+
+<h2>9. What I would do with this</h2>
+<ul>
+<li><b>Put delivery time on the weekly report.</b> It is the only operational number here with a clear
+line to the review score, and 38% one- and two-star reviews in
+the slowest band is a large, measurable group.</li>
+<li><b>Treat the promise date as a product decision.</b> 91.9% on-time sounds healthy
+until you see what the late ones cost. A promise that is one day more honest would move orders from late
+to on time without changing the physical delivery.</li>
+<li><b>Build a second-purchase trigger.</b> With 3.0% repeat customers the base is
+almost entirely new buyers. A follow-up offer timed to the category's replacement cycle is the cheapest
+revenue available, and it needs a cohort table the current file can support.</li>
+<li><b>Watch the freight share by state.</b> Where freight runs high relative to goods value, the fix is
+usually a local warehouse or a minimum basket size rather than a discount.</li>
+</ul>
+
+<h2>10. Limits</h2>
+<ul>
+<li>The window is two years of a young marketplace, so growth rates describe a company scaling up. Nothing
+here is a market forecast.</li>
+<li>Revenue is item price plus freight. Taxes, refunds, chargebacks and marketplace commission are not in
+the file, so net revenue is lower than every figure here.</li>
+<li>Category is the leading item's category. A basket with a sofa and a lamp counts once, under the sofa.</li>
+<li>Reviews are attached to orders, and 14.5% of orders carry one or
+two stars; reviews are not weighted by order value.</li>
+<li>Customer identity is <code>customer_unique_id</code>. Two accounts belonging to the same person are
+two customers here, so the repeat rate is a floor rather than a ceiling.</li>
+<li>Delivery time is measured from the purchase to the delivery date the file records, which is not
+always the date the customer took possession.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul class="src">
+  <li>Olist Brazilian e-commerce public dataset, eight CSV tables
+      <span class="url">https://github.com/olist/work-at-olist-data</span></li>
+  <li>Category names translated with the dataset's own translation table
+      <span class="url">product_category_name_translation.csv</span></li>
+</ul>
+<p class="meta">Figures computed by analysis.py from retail.db and written to output/summary.json.
+Report generated by build_report.py.</p>
+
+</body>
+</html>
