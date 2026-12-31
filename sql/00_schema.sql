@@ -111,12 +111,25 @@ lead_item AS (
     WHERE rn = 1
 ),
 pay_roll AS (
-    SELECT order_id,
-           SUM(payment_value)  AS paid,
-           MAX(payment_type)   AS payment_type,
-           MAX(payment_installments) AS installments
-    FROM payments
-    GROUP BY order_id
+    -- One row per order. The methods are joined in alphabetical order inside an
+    -- ordered subquery, because GROUP_CONCAT does not promise an order of its
+    -- own; without that, a mixed credit_card + voucher order would be labelled
+    -- by whichever row SQLite happened to read last.
+    SELECT
+        p.order_id,
+        SUM(p.payment_value)        AS paid,
+        MAX(p.payment_installments) AS installments,
+        (
+            SELECT GROUP_CONCAT(t.payment_type, ',')
+            FROM (
+                SELECT DISTINCT payment_type
+                FROM payments p2
+                WHERE p2.order_id = p.order_id
+                ORDER BY payment_type
+            ) t
+        )                           AS payment_methods
+    FROM payments p
+    GROUP BY p.order_id
 ),
 rev_roll AS (
     SELECT order_id, AVG(review_score) AS review_score, COUNT(*) AS review_rows
@@ -141,7 +154,7 @@ SELECT
     ir.freight,
     ir.order_total,
     pr.paid,
-    pr.payment_type,
+    pr.payment_methods,
     pr.installments,
     rv.review_score,
     ROUND(julianday(o.order_delivered_customer_date) - julianday(o.order_purchase_timestamp), 1)
