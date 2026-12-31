@@ -1,0 +1,636 @@
+{
+  "source": {
+    "name": "Olist Brazilian e-commerce public dataset",
+    "url": "https://github.com/olist/work-at-olist-data",
+    "tables": {
+      "orders": 99441,
+      "order_items": 112650,
+      "payments": 103886,
+      "reviews": 99224,
+      "customers": 99441,
+      "products": 32951
+    }
+  },
+  "coverage": {
+    "first_month": "2016-10",
+    "last_month": "2018-08",
+    "first_month_label": "October 2016",
+    "last_month_label": "August 2018",
+    "full_window": [
+      "2017-01",
+      "2018-08"
+    ],
+    "min_orders_per_month": 100,
+    "excluded_months": [
+      {
+        "month": "2016-09",
+        "orders": 2
+      },
+      {
+        "month": "2016-12",
+        "orders": 1
+      },
+      {
+        "month": "2018-09",
+        "orders": 1
+      }
+    ]
+  },
+  "kpis": {
+    "orders": 99441,
+    "valid_orders": 98207,
+    "revenue": 15740216.93,
+    "goods_revenue": 13494400.74,
+    "freight_revenue": 2245816.19,
+    "aov": 160.28,
+    "cancel_rate_pct": 1.24,
+    "customers": 94990,
+    "repeat_rate_pct": 3.04,
+    "on_time_pct": 91.89,
+    "avg_delivery_days": 12.6,
+    "late_avg_delivery_days": 31.5,
+    "avg_review": 4.09,
+    "share_one_or_two_star_pct": 14.5,
+    "freight_share_pct": 16.6
+  },
+  "monthly": [
+    {
+      "month": "2016-10",
+      "orders": 293,
+      "revenue": 51354.52,
+      "avg_order_value": 177.08,
+      "goods_revenue": 44507.3,
+      "freight_revenue": 6847.22
+    },
+    {
+      "month": "2017-01",
+      "orders": 787,
+      "revenue": 136943.46,
+      "avg_order_value": 174.01,
+      "goods_revenue": 120098.27,
+      "freight_revenue": 16845.19
+    },
+    {
+      "month": "2017-02",
+      "orders": 1718,
+      "revenue": 283561.69,
+      "avg_order_value": 165.05,
+      "goods_revenue": 244959.35,
+      "freight_revenue": 38602.34
+    },
+    {
+      "month": "2017-03",
+      "orders": 2617,
+      "revenue": 425617.96,
+      "avg_order_value": 162.64,
+      "goods_revenue": 368341.32,
+      "freight_revenue": 57276.64
+    },
+    {
+      "month": "2017-04",
+      "orders": 2377,
+      "revenue": 405848.61,
+      "avg_order_value": 170.74,
+      "goods_revenue": 353842.98,
+      "freight_revenue": 52005.63
+    },
+    {
+      "month": "2017-05",
+      "orders": 3640,
+      "revenue": 582710.83,
+      "avg_order_value": 160.09,
+      "goods_revenue": 503159.19,
+      "freight_revenue": 79551.64
+    },
+    {
+      "month": "2017-06",
+      "orders": 3205,
+      "revenue": 499652.24,
+      "avg_order_value": 155.9,
+      "goods_revenue": 429916.61,
+      "freight_revenue": 69735.63
+    },
+    {
+      "month": "2017-07",
+      "orders": 3946,
+      "revenue": 578753.73,
+      "avg_order_value": 146.67,
+      "goods_revenue": 492287.3,
+      "freight_revenue": 86466.43
+    },
+    {
+      "month": "2017-08",
+      "orders": 4272,
+      "revenue": 661986.28,
+      "avg_order_value": 154.96,
+      "goods_revenue": 568245.79,
+      "freight_revenue": 93740.49
+    },
+    {
+      "month": "2017-09",
+      "orders": 4227,
+      "revenue": 717102.72,
+      "avg_order_value": 169.65,
+      "goods_revenue": 621415.91,
+      "freight_revenue": 95686.81
+    },
+    {
+      "month": "2017-10",
+      "orders": 4547,
+      "revenue": 764861.15,
+      "avg_order_value": 168.21,
+      "goods_revenue": 660179.62,
+      "freight_revenue": 104681.53
+    },
+    {
+      "month": "2017-11",
+      "orders": 7423,
+      "revenue": 1173387.01,
+      "avg_order_value": 158.12,
+      "goods_revenue": 1003862.14,
+      "freight_revenue": 169524.87
+    },
+    {
+      "month": "2017-12",
+      "orders": 5620,
+      "revenue": 862299.69,
+      "avg_order_value": 153.49,
+      "goods_revenue": 742183.79,
+      "freight_revenue": 120115.9
+    },
+    {
+      "month": "2018-01",
+      "orders": 7187,
+      "revenue": 1102475.27,
+      "avg_order_value": 153.4,
+      "goods_revenue": 945456.29,
+      "freight_revenue": 157018.98
+    },
+    {
+      "month": "2018-02",
+      "orders": 6625,
+      "revenue": 980154.6,
+      "avg_order_value": 147.97,
+      "goods_revenue": 837895.43,
+      "freight_revenue": 142259.17
+    },
+    {
+      "month": "2018-03",
+      "orders": 7168,
+      "revenue": 1152785.45,
+      "avg_order_value": 160.82,
+      "goods_revenue": 981051.06,
+      "freight_revenue": 171734.39
+    },
+    {
+      "month": "2018-04",
+      "orders": 6919,
+      "revenue": 1156634.92,
+      "avg_order_value": 167.17,
+      "goods_revenue": 993592.98,
+      "freight_revenue": 163041.94
+    },
+    {
+      "month": "2018-05",
+      "orders": 6833,
+      "revenue": 1146158.06,
+      "avg_order_value": 167.74,
+      "goods_revenue": 992871.75,
+      "freight_revenue": 153286.31
+    },
+    {
+      "month": "2018-06",
+      "orders": 6145,
+      "revenue": 1020606.1,
+      "avg_order_value": 166.09,
+      "goods_revenue": 863265.53,
+      "freight_revenue": 157340.57
+    },
+    {
+      "month": "2018-07",
+      "orders": 6233,
+      "revenue": 1039816.84,
+      "avg_order_value": 166.82,
+      "goods_revenue": 878044.27,
+      "freight_revenue": 161772.57
+    },
+    {
+      "month": "2018-08",
+      "orders": 6421,
+      "revenue": 997040.03,
+      "avg_order_value": 155.28,
+      "goods_revenue": 848860.1,
+      "freight_revenue": 148179.93
+    }
+  ],
+  "full_window_growth": {
+    "months": 20,
+    "first_month": "2017-01",
+    "last_month": "2018-08",
+    "first_revenue": 136943.46,
+    "last_revenue": 997040.03,
+    "growth_pct": 628.1,
+    "annualised_growth_pct": 250.4,
+    "peak_month": "2017-11",
+    "peak_revenue": 1173387.01
+  },
+  "categories": [
+    {
+      "category": "health_beauty",
+      "orders": 8766,
+      "revenue": 1438657.62,
+      "avg_order_value": 164.12,
+      "avg_review": 4.19,
+      "revenue_share_pct": 9.14,
+      "category_label": "Health & beauty"
+    },
+    {
+      "category": "watches_gifts",
+      "orders": 5587,
+      "revenue": 1299605.99,
+      "avg_order_value": 232.61,
+      "avg_review": 4.08,
+      "revenue_share_pct": 8.26,
+      "category_label": "Watches & gifts"
+    },
+    {
+      "category": "bed_bath_table",
+      "orders": 9310,
+      "revenue": 1241606.85,
+      "avg_order_value": 133.36,
+      "avg_review": 3.98,
+      "revenue_share_pct": 7.89,
+      "category_label": "Bed, bath & table"
+    },
+    {
+      "category": "sports_leisure",
+      "orders": 7636,
+      "revenue": 1148346.65,
+      "avg_order_value": 150.39,
+      "avg_review": 4.19,
+      "revenue_share_pct": 7.3,
+      "category_label": "Sports & leisure"
+    },
+    {
+      "category": "computers_accessories",
+      "orders": 6635,
+      "revenue": 1050758.41,
+      "avg_order_value": 158.37,
+      "avg_review": 4.04,
+      "revenue_share_pct": 6.68,
+      "category_label": "Computers & accessories"
+    },
+    {
+      "category": "furniture_decor",
+      "orders": 6306,
+      "revenue": 897127.3,
+      "avg_order_value": 142.27,
+      "avg_review": 4.04,
+      "revenue_share_pct": 5.7,
+      "category_label": "Furniture & decor"
+    },
+    {
+      "category": "housewares",
+      "orders": 5784,
+      "revenue": 772454.24,
+      "avg_order_value": 133.55,
+      "avg_review": 4.17,
+      "revenue_share_pct": 4.91,
+      "category_label": "Housewares"
+    },
+    {
+      "category": "cool_stuff",
+      "orders": 3587,
+      "revenue": 704456.19,
+      "avg_order_value": 196.39,
+      "avg_review": 4.19,
+      "revenue_share_pct": 4.48,
+      "category_label": "Cool stuff"
+    },
+    {
+      "category": "auto",
+      "orders": 3855,
+      "revenue": 679067.69,
+      "avg_order_value": 176.15,
+      "avg_review": 4.11,
+      "revenue_share_pct": 4.31,
+      "category_label": "Auto"
+    },
+    {
+      "category": "garden_tools",
+      "orders": 3456,
+      "revenue": 576032.5,
+      "avg_order_value": 166.68,
+      "avg_review": 4.16,
+      "revenue_share_pct": 3.66,
+      "category_label": "Garden tools"
+    },
+    {
+      "category": "toys",
+      "orders": 3839,
+      "revenue": 558683.28,
+      "avg_order_value": 145.53,
+      "avg_review": 4.21,
+      "revenue_share_pct": 3.55,
+      "category_label": "Toys"
+    },
+    {
+      "category": "baby",
+      "orders": 2820,
+      "revenue": 479379.93,
+      "avg_order_value": 169.99,
+      "avg_review": 4.07,
+      "revenue_share_pct": 3.05,
+      "category_label": "Baby"
+    },
+    {
+      "category": "perfumery",
+      "orders": 3129,
+      "revenue": 449584.22,
+      "avg_order_value": 143.68,
+      "avg_review": 4.22,
+      "revenue_share_pct": 2.86,
+      "category_label": "Perfumery"
+    },
+    {
+      "category": "telephony",
+      "orders": 4163,
+      "revenue": 392684.05,
+      "avg_order_value": 94.33,
+      "avg_review": 4.02,
+      "revenue_share_pct": 2.49,
+      "category_label": "Telephony"
+    },
+    {
+      "category": "office_furniture",
+      "orders": 1269,
+      "revenue": 343122.84,
+      "avg_order_value": 270.39,
+      "avg_review": 3.62,
+      "revenue_share_pct": 2.18,
+      "category_label": "Office furniture"
+    }
+  ],
+  "categories_count": 74,
+  "top10_category_share_pct": 62.3,
+  "repeat": [
+    {
+      "orders_per_customer": 1,
+      "customers": 92102,
+      "share_pct": 96.96,
+      "avg_lifetime_value": 161.24
+    },
+    {
+      "orders_per_customer": 2,
+      "customers": 2652,
+      "share_pct": 2.79,
+      "avg_lifetime_value": 291.23
+    },
+    {
+      "orders_per_customer": 3,
+      "customers": 188,
+      "share_pct": 0.2,
+      "avg_lifetime_value": 430.76
+    },
+    {
+      "orders_per_customer": 4,
+      "customers": 29,
+      "share_pct": 0.03,
+      "avg_lifetime_value": 772.64
+    },
+    {
+      "orders_per_customer": 5,
+      "customers": 9,
+      "share_pct": 0.01,
+      "avg_lifetime_value": 765.37
+    },
+    {
+      "orders_per_customer": 6,
+      "customers": 5,
+      "share_pct": 0.01,
+      "avg_lifetime_value": 691.11
+    },
+    {
+      "orders_per_customer": 7,
+      "customers": 3,
+      "share_pct": 0.0,
+      "avg_lifetime_value": 960.5
+    },
+    {
+      "orders_per_customer": 9,
+      "customers": 1,
+      "share_pct": 0.0,
+      "avg_lifetime_value": 1172.67
+    },
+    {
+      "orders_per_customer": 16,
+      "customers": 1,
+      "share_pct": 0.0,
+      "avg_lifetime_value": 902.04
+    }
+  ],
+  "delivery": [
+    {
+      "bucket": "0-3 days",
+      "orders": 4972,
+      "avg_delivery_days": 2.2,
+      "avg_review": 4.48,
+      "pct_one_or_two_star": 6.6,
+      "pct_late": 0.4
+    },
+    {
+      "bucket": "4-7 days",
+      "orders": 21487,
+      "avg_delivery_days": 5.3,
+      "avg_review": 4.4,
+      "pct_one_or_two_star": 7.6,
+      "pct_late": 1.0
+    },
+    {
+      "bucket": "8-14 days",
+      "orders": 39751,
+      "avg_delivery_days": 10.2,
+      "avg_review": 4.31,
+      "pct_one_or_two_star": 8.9,
+      "pct_late": 1.3
+    },
+    {
+      "bucket": "15-21 days",
+      "orders": 17411,
+      "avg_delivery_days": 17.0,
+      "avg_review": 4.14,
+      "pct_one_or_two_star": 11.7,
+      "pct_late": 4.9
+    },
+    {
+      "bucket": "22+ days",
+      "orders": 12203,
+      "avg_delivery_days": 30.8,
+      "avg_review": 3.11,
+      "pct_one_or_two_star": 38.4,
+      "pct_late": 49.7
+    }
+  ],
+  "payments": [
+    {
+      "payment_methods": "credit_card",
+      "orders": 73407,
+      "paid_total": 12209213.63,
+      "avg_paid": 166.32,
+      "avg_installments": 3.55,
+      "pct_instalments": 67.9
+    },
+    {
+      "payment_methods": "boleto",
+      "orders": 19539,
+      "paid_total": 2826802.3,
+      "avg_paid": 144.67,
+      "avg_installments": 1.0,
+      "pct_instalments": 0.0
+    },
+    {
+      "payment_methods": "credit_card,voucher",
+      "orders": 2210,
+      "paid_total": 329071.53,
+      "avg_paid": 148.9,
+      "avg_installments": 2.18,
+      "pct_instalments": 32.1
+    },
+    {
+      "payment_methods": "debit_card",
+      "orders": 1514,
+      "paid_total": 212367.75,
+      "avg_paid": 140.27,
+      "avg_installments": 1.0,
+      "pct_instalments": 0.0
+    },
+    {
+      "payment_methods": "voucher",
+      "orders": 1535,
+      "paid_total": 161528.98,
+      "avg_paid": 105.23,
+      "avg_installments": 1.0,
+      "pct_instalments": 0.0
+    },
+    {
+      "payment_methods": "debit_card,credit_card",
+      "orders": 1,
+      "paid_total": 152.82,
+      "avg_paid": 152.82,
+      "avg_installments": 3.0,
+      "pct_instalments": 100.0
+    }
+  ],
+  "regions": [
+    {
+      "state": "SP",
+      "orders": 41127,
+      "revenue": 5880142.84,
+      "avg_order_value": 142.98,
+      "freight_share_pct": 13.9,
+      "avg_delivery_days": 8.8,
+      "avg_review": 4.21
+    },
+    {
+      "state": "RJ",
+      "orders": 12698,
+      "revenue": 2115902.11,
+      "avg_order_value": 166.65,
+      "freight_share_pct": 16.8,
+      "avg_delivery_days": 15.3,
+      "avg_review": 3.9
+    },
+    {
+      "state": "MG",
+      "orders": 11496,
+      "revenue": 1843540.32,
+      "avg_order_value": 160.36,
+      "freight_share_pct": 17.2,
+      "avg_delivery_days": 12.0,
+      "avg_review": 4.16
+    },
+    {
+      "state": "RS",
+      "orders": 5417,
+      "revenue": 877552.79,
+      "avg_order_value": 162.06,
+      "freight_share_pct": 18.2,
+      "avg_delivery_days": 15.3,
+      "avg_review": 4.16
+    },
+    {
+      "state": "PR",
+      "orders": 4983,
+      "revenue": 794338.82,
+      "avg_order_value": 159.44,
+      "freight_share_pct": 17.4,
+      "avg_delivery_days": 12.0,
+      "avg_review": 4.21
+    },
+    {
+      "state": "SC",
+      "orders": 3600,
+      "revenue": 608031.37,
+      "avg_order_value": 168.94,
+      "freight_share_pct": 17.2,
+      "avg_delivery_days": 15.0,
+      "avg_review": 4.1
+    },
+    {
+      "state": "BA",
+      "orders": 3344,
+      "revenue": 606908.66,
+      "avg_order_value": 181.49,
+      "freight_share_pct": 19.7,
+      "avg_delivery_days": 19.3,
+      "avg_review": 3.88
+    },
+    {
+      "state": "DF",
+      "orders": 2121,
+      "revenue": 351632.77,
+      "avg_order_value": 165.86,
+      "freight_share_pct": 16.9,
+      "avg_delivery_days": 13.0,
+      "avg_review": 4.09
+    },
+    {
+      "state": "GO",
+      "orders": 1998,
+      "revenue": 340994.59,
+      "avg_order_value": 170.67,
+      "freight_share_pct": 18.5,
+      "avg_delivery_days": 15.6,
+      "avg_review": 4.07
+    },
+    {
+      "state": "ES",
+      "orders": 2018,
+      "revenue": 323124.75,
+      "avg_order_value": 160.12,
+      "freight_share_pct": 18.1,
+      "avg_delivery_days": 15.8,
+      "avg_review": 4.05
+    },
+    {
+      "state": "PE",
+      "orders": 1643,
+      "revenue": 321325.08,
+      "avg_order_value": 195.57,
+      "freight_share_pct": 22.8,
+      "avg_delivery_days": 18.4,
+      "avg_review": 4.02
+    },
+    {
+      "state": "CE",
+      "orders": 1323,
+      "revenue": 274679.05,
+      "avg_order_value": 207.62,
+      "freight_share_pct": 21.4,
+      "avg_delivery_days": 21.3,
+      "avg_review": 3.88
+    }
+  ],
+  "top3_state_share_pct": 62.5,
+  "states_count": 27
+}
