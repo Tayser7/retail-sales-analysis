@@ -1,6 +1,7 @@
 -- Question 3: how many customers come back?
 -- customer_id is unique per order, so a returning buyer is identified by
--- customer_unique_id. Orders per customer counts delivered and shipped orders.
+-- customer_unique_id. Every order counts except canceled and unavailable ones, and
+-- orders with no items are left out because they carry no value.
 
 WITH per_customer AS (
     SELECT
@@ -11,6 +12,7 @@ WITH per_customer AS (
         ROUND(SUM(order_total), 2) AS lifetime_value
     FROM v_orders
     WHERE order_status NOT IN ('canceled', 'unavailable')
+      AND order_total IS NOT NULL
     GROUP BY customer_unique_id
 )
 SELECT
