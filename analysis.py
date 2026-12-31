@@ -75,6 +75,13 @@ CATEGORY_LABELS = {
 }
 
 
+def payment_label(methods: str) -> str:
+    """Readable label for a payment_methods string such as 'credit_card,voucher'."""
+    if not isinstance(methods, str):
+        return "unknown"
+    return " + ".join(part.replace("_", " ").capitalize() for part in methods.split(","))
+
+
 def display_category(name: str) -> str:
     """Readable label for a category name from the dataset."""
     if not isinstance(name, str):
@@ -207,13 +214,15 @@ def chart_delivery(delivery: pd.DataFrame) -> Path:
 
 
 def chart_payments(payments: pd.DataFrame) -> Path:
-    fig, ax = plt.subplots(figsize=(8.0, 4.0))
-    ax.bar(payments["payment_methods"], payments["paid_total"] / 1e6, color=GOLD)
-    ax.set_ylabel("value paid, million BRL")
+    data = payments.iloc[::-1]
+    labels = data.get("payment_label", data["payment_methods"])
+    fig, ax = plt.subplots(figsize=(8.6, 3.8))
+    ax.barh(labels, data["paid_total"] / 1e6, color=GOLD)
+    ax.set_xlabel("value paid, million BRL")
     ax.set_title("Payment methods by value")
-    for x, (value, avg) in enumerate(zip(payments["paid_total"] / 1e6, payments["avg_paid"])):
-        ax.text(x, value, f"{avg:,.0f} avg", ha="center", va="bottom", fontsize=8.5)
-    ax.margins(y=0.18)
+    for y, (value, avg) in enumerate(zip(data["paid_total"] / 1e6, data["avg_paid"])):
+        ax.text(value + 0.15, y, f"{avg:,.0f} avg", va="center", fontsize=8.5, color=DARK)
+    ax.margins(x=0.14)
     return _save(fig, "chart_05_payments.png")
 
 
@@ -244,13 +253,19 @@ def build_summary() -> dict:
     orders = pd.read_sql_query(
         """SELECT order_id, order_status, customer_unique_id, purchase_month,
                   order_total, freight, item_revenue, review_score, late,
-                  delivery_days, payment_type, installments, category, customer_state
+                  delivery_days, payment_methods, installments, category, customer_state
            FROM v_orders""",
         con,
     )
     con.close()
 
-    valid = orders[~orders["order_status"].isin(["canceled", "unavailable"])]
+    # An order with no items has no revenue and no category, so it is out of the
+    # revenue and review figures; keeping it would put a zero in the average and
+    # an extra unit in the denominator.
+    valid = orders[
+        ~orders["order_status"].isin(["canceled", "unavailable"]) & orders["order_total"].notna()
+    ]
+    reviewed = valid["review_score"].dropna()
     delivered = orders[(orders["order_status"] == "delivered") & orders["delivery_days"].notna()]
     per_customer = valid.groupby("customer_unique_id").size()
 
@@ -299,8 +314,9 @@ def build_summary() -> dict:
             "on_time_pct": round(on_time_rate(delivered), 2),
             "avg_delivery_days": round(float(delivered["delivery_days"].mean()), 1),
             "late_avg_delivery_days": round(float(delivered[delivered["late"] == 1]["delivery_days"].mean()), 1),
-            "avg_review": round(float(orders["review_score"].mean()), 2),
-            "share_one_or_two_star_pct": round(float((orders["review_score"] <= 2).mean() * 100), 1),
+            "avg_review": round(float(reviewed.mean()), 2),
+            "reviewed_orders": int(reviewed.size),
+            "share_one_or_two_star_pct": round(float((reviewed <= 2).mean() * 100), 1),
             "freight_share_pct": round(float(valid["freight"].sum() / valid["item_revenue"].sum() * 100), 1),
         },
         "monthly": monthly.to_dict(orient="records"),
@@ -323,7 +339,10 @@ def build_summary() -> dict:
         "top10_category_share_pct": round(top10_share, 1),
         "repeat": repeat.to_dict(orient="records"),
         "delivery": delivery.to_dict(orient="records"),
-        "payments": payments.to_dict(orient="records"),
+        "payments": [
+            {**row, "payment_label": payment_label(row["payment_methods"])}
+            for row in payments.to_dict(orient="records")
+        ],
         "regions": regions.head(12).to_dict(orient="records"),
         "top3_state_share_pct": round(top3_states, 1),
         "states_count": int(len(regions)),
