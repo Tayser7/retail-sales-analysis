@@ -38,25 +38,26 @@
   },
   "kpis": {
     "orders": 99441,
-    "valid_orders": 98207,
+    "valid_orders": 98199,
     "revenue": 15740216.93,
     "goods_revenue": 13494400.74,
     "freight_revenue": 2245816.19,
-    "aov": 160.28,
+    "aov": 160.29,
     "cancel_rate_pct": 1.24,
-    "customers": 94990,
+    "customers": 94983,
     "repeat_rate_pct": 3.04,
     "on_time_pct": 91.89,
     "avg_delivery_days": 12.6,
     "late_avg_delivery_days": 31.5,
-    "avg_review": 4.09,
-    "share_one_or_two_star_pct": 14.5,
+    "avg_review": 4.12,
+    "reviewed_orders": 97467,
+    "share_one_or_two_star_pct": 13.8,
     "freight_share_pct": 16.6
   },
   "monthly": [
     {
       "month": "2016-10",
-      "orders": 293,
+      "orders": 290,
       "revenue": 51354.52,
       "avg_order_value": 177.08,
       "goods_revenue": 44507.3,
@@ -144,7 +145,7 @@
     },
     {
       "month": "2017-11",
-      "orders": 7423,
+      "orders": 7421,
       "revenue": 1173387.01,
       "avg_order_value": 158.12,
       "goods_revenue": 1003862.14,
@@ -152,7 +153,7 @@
     },
     {
       "month": "2017-12",
-      "orders": 5620,
+      "orders": 5618,
       "revenue": 862299.69,
       "avg_order_value": 153.49,
       "goods_revenue": 742183.79,
@@ -168,7 +169,7 @@
     },
     {
       "month": "2018-02",
-      "orders": 6625,
+      "orders": 6624,
       "revenue": 980154.6,
       "avg_order_value": 147.97,
       "goods_revenue": 837895.43,
@@ -376,15 +377,15 @@
   "repeat": [
     {
       "orders_per_customer": 1,
-      "customers": 92102,
+      "customers": 92096,
       "share_pct": 96.96,
       "avg_lifetime_value": 161.24
     },
     {
       "orders_per_customer": 2,
-      "customers": 2652,
+      "customers": 2651,
       "share_pct": 2.79,
-      "avg_lifetime_value": 291.23
+      "avg_lifetime_value": 291.32
     },
     {
       "orders_per_customer": 3,
@@ -474,19 +475,21 @@
   "payments": [
     {
       "payment_methods": "credit_card",
-      "orders": 73407,
-      "paid_total": 12209213.63,
+      "orders": 73403,
+      "paid_total": 12208624.78,
       "avg_paid": 166.32,
       "avg_installments": 3.55,
-      "pct_instalments": 67.9
+      "pct_instalments": 67.9,
+      "payment_label": "Credit card"
     },
     {
       "payment_methods": "boleto",
-      "orders": 19539,
-      "paid_total": 2826802.3,
-      "avg_paid": 144.67,
+      "orders": 19535,
+      "paid_total": 2826476.09,
+      "avg_paid": 144.69,
       "avg_installments": 1.0,
-      "pct_instalments": 0.0
+      "pct_instalments": 0.0,
+      "payment_label": "Boleto"
     },
     {
       "payment_methods": "credit_card,voucher",
@@ -494,7 +497,8 @@
       "paid_total": 329071.53,
       "avg_paid": 148.9,
       "avg_installments": 2.18,
-      "pct_instalments": 32.1
+      "pct_instalments": 32.1,
+      "payment_label": "Credit card + Voucher"
     },
     {
       "payment_methods": "debit_card",
@@ -502,7 +506,8 @@
       "paid_total": 212367.75,
       "avg_paid": 140.27,
       "avg_installments": 1.0,
-      "pct_instalments": 0.0
+      "pct_instalments": 0.0,
+      "payment_label": "Debit card"
     },
     {
       "payment_methods": "voucher",
@@ -510,15 +515,17 @@
       "paid_total": 161528.98,
       "avg_paid": 105.23,
       "avg_installments": 1.0,
-      "pct_instalments": 0.0
+      "pct_instalments": 0.0,
+      "payment_label": "Voucher"
     },
     {
-      "payment_methods": "debit_card,credit_card",
+      "payment_methods": "credit_card,debit_card",
       "orders": 1,
       "paid_total": 152.82,
       "avg_paid": 152.82,
       "avg_installments": 3.0,
-      "pct_instalments": 100.0
+      "pct_instalments": 100.0,
+      "payment_label": "Credit card + Debit card"
     }
   ],
   "regions": [
