@@ -28,8 +28,8 @@ def load_orders(path: str, mtime: float) -> pd.DataFrame:
     con = sqlite3.connect(path)
     frame = pd.read_sql_query(
         """SELECT order_id, purchase_month, purchase_date, customer_unique_id, customer_state,
-                  category, order_total, item_revenue, freight, review_score, late,
-                  delivery_days, payment_type, installments, order_status
+                  category, order_total, item_revenue, freight, paid, review_score, late,
+                  delivery_days, payment_methods, installments, order_status
            FROM v_orders""",
         con,
     )
@@ -45,7 +45,7 @@ if not DB.exists():
         load_db.build()
 
 orders = load_orders(str(DB), DB.stat().st_mtime)
-valid = orders[~orders["order_status"].isin(["canceled", "unavailable"])]
+valid = orders[~orders["order_status"].isin(["canceled", "unavailable"]) & orders["order_total"].notna()]
 
 st.title("Olist retail sales")
 st.caption("Brazilian marketplace orders, September 2016 to August 2018. Revenue is item price plus freight.")
@@ -116,8 +116,18 @@ with right2:
     st.bar_chart(by_state.rename("revenue"), color="#8a6d1f")
 
 st.subheader("Payment methods")
-pay = view.groupby("payment_type").agg(orders=("order_id", "size"), value=("order_total", "sum"))
-pay["average"] = pay["value"] / pay["orders"]
+# Value is what the customer paid, and a split payment is one row for the order,
+# which is the same rule sql/05_payments.sql uses.
+pay = (
+    view.dropna(subset=["paid"])
+    .groupby("payment_methods")
+    .agg(
+        orders=("order_id", "size"),
+        value=("paid", "sum"),
+        average=("paid", "mean"),
+        instalments=("installments", "mean"),
+    )
+)
 st.dataframe(pay.sort_values("value", ascending=False).round(2), width="stretch")
 
 st.caption(
